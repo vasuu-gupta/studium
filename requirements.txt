@@ -1,0 +1,4 @@
+google-genai # so python can talk to gemini
+pypdf # so python can read the pdf
+python-dotenv # so u dont steal my api key
+fonttools #kinda self explantory its font tools, tools for fonts

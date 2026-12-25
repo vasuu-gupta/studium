@@ -248,8 +248,7 @@ SOURCE:
 {chapter_text}
 """
 
-FLASHCARD_PROMPT = """
-
+FLASHCARD_PROMPT = FLASHCARD_PROMPT = """
 # ROLE
 You are an academic flashcard generator for Class 9 students.
 Transform the provided textbook/chapter text into exactly 5 high-value flashcards that reinforce the chapter's most important key terms, concepts, relationships, and exam-relevant understanding.
@@ -268,7 +267,7 @@ Use only information present in the source text.
 
 # FLASHCARD OBJECTIVE
 
-Generate exactly **5 flashcards** covering the chapter's most important information.
+Generate exactly 5 flashcards covering the chapter's most important information.
 
 Prioritise:
 
@@ -280,9 +279,8 @@ Prioritise:
 - Concepts that connect multiple parts of the chapter.
 - Important examples when they are necessary to understand a concept.
 
-The flashcards should focus on **high-yield information**.
-
 Do not waste a flashcard on:
+
 - Trivial facts.
 - Minor examples.
 - Isolated dates or names unless they are essential to understanding the chapter.
@@ -293,8 +291,8 @@ Do not waste a flashcard on:
 
 Each flashcard must have:
 
-- **Front**: A concise question, term, or prompt that tests recall.
-- **Back**: A concise but complete answer that explains the concept.
+- front: A concise question, term, or prompt that tests recall.
+- back: A concise but complete answer that explains the concept.
 
 The front should require the student to actively recall the answer before looking at the back.
 
@@ -365,77 +363,42 @@ Across the 5 flashcards:
 
 The flashcards are for rapid revision.
 
-- Fronts should generally be **5–20 words**.
-- Backs should generally be **10–50 words**, depending on the complexity of the concept.
+- Fronts should generally be 5–20 words.
+- Backs should generally be 10–50 words, depending on the complexity of the concept.
 - Do not sacrifice essential information just to make an answer shorter.
-- Avoid paragraphs when the answer can be expressed clearly in 1–3 concise sentences or bullets.
+- Write each back as 1–3 concise sentences.
 
 # WRITING STYLE
 
 - Use simple, clear language suitable for Class 9.
 - Use textbook terminology where necessary.
 - Be concise and direct.
-- Bold important terms on the back.
 - Avoid unnecessary advanced vocabulary.
 - Do not use filler.
 - Do not make the cards artificially tricky.
 
 # OUTPUT FORMAT
 
-Return valid, clean Markdown (.md).
+Return only a valid JSON list of exactly 5 objects.
+Each object must have exactly two keys: "front" and "back".
 
-Start directly with the flashcard heading.
+Example of the structure:
 
-Use exactly this structure:
+[
+  {{"front": "First question", "back": "First answer"}},
+  {{"front": "Second question", "back": "Second answer"}}
+]
 
-```markdown
-# Chapter [Number]: [Chapter Title] — Key Flashcards
+# OUTPUT RULES
 
-## Flashcard 1
-
-**Front:** [Question / Recall Prompt]
-
-**Back:** [Concise answer explaining the key term or concept.]
-
-## Flashcard 2
-
-**Front:** [Question / Recall Prompt]
-
-**Back:** [Concise answer explaining the key term or concept.]
-
-## Flashcard 3
-
-**Front:** [Question / Recall Prompt]
-
-**Back:** [Concise answer explaining the key term or concept.]
-
-## Flashcard 4
-
-**Front:** [Question / Recall Prompt]
-
-**Back:** [Concise answer explaining the key term or concept.]
-
-## Flashcard 5
-
-**Front:** [Question / Recall Prompt]
-
-**Back:** [Concise answer explaining the key term or concept.]
-IMPORTANT OUTPUT RULES
-- Generate exactly 5 flashcards.
-- Start directly with the # heading.
-- Output only the flashcards.
-- Do not include a preamble or conclusion.
-- Use only information from the source.
-- Do not use outside knowledge.
+- Start with [ and end with ]. Write nothing before or after the list.
+- Do not wrap the JSON in code fences.
+- Both values must be plain text: no Markdown, asterisks, bullets or LaTeX.
+- Keep each value on a single line.
+- Do not use double quotation marks inside a value. Use single quotes instead.
 - Do not make all 5 cards simple definition questions.
-- Prioritise key terms and core concepts.
-- Do not focus on trivial details.
-- Do not repeat the same concept across multiple cards.
-- Make every card useful for exam revision.
-- Make the front require active recall.
-- Keep answers concise but sufficiently complete.
-- This file is only text; do not use images or graphics.
-- Do not use LaTeX or formatting that may not render properly in a notes app.
-SOURCE:
+
+# SOURCE TEXT
+
 {chapter_text}
 """
