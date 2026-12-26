@@ -15,6 +15,7 @@ body {
 .main{
     display: flex;
     flex-direction: column;
+
 }
 
 .header {
@@ -29,6 +30,13 @@ body {
     font-size: 50px;
     font-family: 'Baloo 2';
     font-weight: bold;
+}
+
+.body {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
 }
 
 .content {
@@ -57,4 +65,15 @@ body {
 .selected {
     border-radius: 10px;
     background-color: gray;
+}
+
+.flashcard {
+    padding: 20px;
+    justify-self: center;
+    align-self: center;
+    border: lightgray 3px solid;
+    border-radius: 20px;
+    height: 200px;
+    width: 400px;
+    background-color: antiquewhite;
 }
