@@ -82,7 +82,7 @@ body {
     border-radius: 20px;
     height: 200px;
     width: 400px;
-    background-color: antiquewhite;
+    background-color: navajowhite;
     font-family: 'DM Sans';
     font-size: 20px;
     text-align: center;
@@ -117,4 +117,17 @@ body {
     justify-content: center;
     align-items: center;
     gap: 10px;
+}
+
+.hidden {
+    display:none;
+}
+
+.coming-soon {
+    font-family: 'Baloo 2';
+    font-size: 50px;
+    border: 2px solid lightslategray;
+    background-color: navajowhite;
+    border-radius: 20px;
+    padding: 10px;
 }

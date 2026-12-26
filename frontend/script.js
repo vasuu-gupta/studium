@@ -5,6 +5,8 @@ const buttons = document.querySelectorAll(".button")
 const flashcard = document.querySelector(".flashcard")
 const back = document.querySelector(".back")
 const forward = document.querySelector(".forward")
+const coming_soon = document.querySelector(".coming-soon")
+const flashcard_area = document.querySelector(".flashcard-area")
 
 let lastClicked = null
 let current_card = null
@@ -27,17 +29,17 @@ function update_card() {
 
 flashcards()
 
-notes_button.addEventListener("click", function() {
-    console.log("notes")
-})
+// notes_button.addEventListener("click", function() {
+//     console.log("notes")
+// })
 
-quiz_button.addEventListener("click", function(){
-    console.log("quiz")
-})
+// quiz_button.addEventListener("click", function(){
+//     console.log("quiz")
+// })
 
-flashcards_button.addEventListener("click", function(){
-    console.log("flashcards")
-})
+// flashcards_button.addEventListener("click", function(){
+//     console.log("flashcards")
+// })
 
 buttons.forEach(button => {button.addEventListener("click", function(){
 
@@ -48,6 +50,17 @@ buttons.forEach(button => {button.addEventListener("click", function(){
     button.classList.add("selected");
     lastClicked = button
 
+    if ((lastClicked) == flashcards_button) {
+        if (flashcard_area.classList.contains("hidden")) {
+            flashcard_area.classList.remove("hidden")
+        }
+        coming_soon.classList.add("hidden")
+    }
+
+    else {
+        flashcard_area.classList.add("hidden")
+        coming_soon.classList.remove("hidden")
+    }
 })})
 
 buttons.forEach(button => button.addEventListener("mouseenter", function(){
@@ -84,3 +97,7 @@ forward.addEventListener("click", function() {
 
     update_card()
 })
+
+coming_soon.classList.add("hidden")
+
+flashcards_button.click()
