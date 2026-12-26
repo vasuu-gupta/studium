@@ -12,4 +12,6 @@ def save_material(path, material, material_type):
     with open(f"output/{output_name}", "w") as file:
         file.write(material)
 
+    with open("output/bridge.json","w") as file:
+        file.write('{"latest" : "' + pdf_name + '"}')
     print(f"{material_type} saved at output/{output_name}")

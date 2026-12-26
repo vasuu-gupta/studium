@@ -12,7 +12,9 @@ let cards = null
 let pos = 0
 
 async function flashcards() {
-    const content = await fetch("../output/iesc107_flashcards.json")
+    const file_name = await fetch("../output/bridge.json")
+    const file = await file_name.json()
+    const content = await fetch(`../output/${file["latest"]}_flashcards.json`)
     cards = await content.json()
 
     update_card()
