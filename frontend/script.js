@@ -3,16 +3,24 @@ const quiz_button = document.querySelector(".quiz")
 const flashcards_button = document.querySelector(".flashcards")
 const buttons = document.querySelectorAll(".button")
 const flashcard = document.querySelector(".flashcard")
+const back = document.querySelector(".back")
+const forward = document.querySelector(".forward")
 
 let lastClicked = null
-let test = null
+let current_card = null
+let cards = null
+let pos = 0
 
 async function flashcards() {
     const content = await fetch("../output/iesc107_flashcards.json")
-    const cards = await content.json()
-    test = cards[0]
-    console.log(test)
-    flashcard.textContent = (test["front"])
+    cards = await content.json()
+
+    update_card()
+}
+
+function update_card() {
+    current_card = cards[pos]
+    flashcard.textContent = current_card["front"]
 }
 
 flashcards()
@@ -46,11 +54,31 @@ buttons.forEach(button => button.addEventListener("mouseenter", function(){
 
 flashcard.addEventListener("click", function(){
 
-    if (flashcard.textContent == test["front"]) {
-        flashcard.textContent = (test["back"])
-    } else if (flashcard.textContent == (test["back"])) {
-        flashcard.textContent = (test["front"])
+    if (flashcard.textContent == current_card["front"]) {
+        flashcard.textContent = (current_card["back"])
+    } 
+    
+    else if (flashcard.textContent == (current_card["back"])) {
+        flashcard.textContent = (current_card["front"])
     }
     
 })
 
+back.addEventListener("click", function() {
+    pos = pos - 1
+    if (cards[pos] == null) {
+        pos = (cards.length) - 1
+    }
+
+    update_card()
+})
+
+forward.addEventListener("click", function() {
+    pos = pos + 1
+
+    if (cards[pos] == null) {
+        pos = 0
+    }
+
+    update_card()
+})

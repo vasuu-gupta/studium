@@ -37,29 +37,35 @@ body {
     flex-direction: column;
     gap: 15px;
     align-items: center;
+    justify-content: center;
 }
 
 .content {
     display: flex;
     gap: 20px;
     align-self: center;
-    padding-top: 20px;
-    flex: 1;
+    padding: 10px;
+    justify-content: center;
 }
 
 .notes, .quiz, .flashcards{
+    display: flex;
     font-family: 'DM Sans';
     font-size: 30px;
     font-weight: 400;
     cursor: pointer;
     padding: 10px;
+    width: 180px;
+    justify-content: center;
 }
 
 .quiz {
+    display: flex;
     padding-left: 10px;
     border-left: rgb(202, 188, 177) solid 2px;
     padding-right: 10px;
     border-right: rgb(192, 178, 166) solid 2px;
+
 }
 
 .selected {
@@ -68,7 +74,8 @@ body {
 }
 
 .flashcard {
-    padding: 20px;
+    display: flex;
+    margin: 10px;
     justify-self: center;
     align-self: center;
     border: lightgray 3px solid;
@@ -76,4 +83,38 @@ body {
     height: 200px;
     width: 400px;
     background-color: antiquewhite;
+    font-family: 'DM Sans';
+    font-size: 20px;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+    padding: 5px;
+}
+
+.arrows {
+    width: 300px;
+    display: flex;
+    gap: 200px;
+    justify-content: center;
+    align-items: center;
+    height: 30px;
+}
+
+.back, .forward {
+    display: flex;
+    border-radius: 100%;
+    border: 2px rgb(197, 189, 166) solid;
+    width : 30px;
+    height: 30px;
+    align-items: center;
+    justify-content: center;
+    background-color: rgb(242, 239, 218);
+}
+
+.flashcard-area {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
 }
