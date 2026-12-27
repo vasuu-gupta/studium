@@ -78,17 +78,13 @@ body {
     margin: 10px;
     justify-self: center;
     align-self: center;
-    border: lightgray 3px solid;
-    border-radius: 20px;
-    height: 200px;
-    width: 400px;
-    background-color: navajowhite;
-    font-family: 'DM Sans';
-    font-size: 20px;
-    text-align: center;
+    height: 280px;
+    width: 500px;
     justify-content: center;
     align-items: center;
-    padding: 5px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.6s;
 }
 
 .arrows {
@@ -117,6 +113,7 @@ body {
     justify-content: center;
     align-items: center;
     gap: 10px;
+    perspective: 900px;
 }
 
 .hidden {
@@ -130,4 +127,30 @@ body {
     background-color: navajowhite;
     border-radius: 20px;
     padding: 10px;
+}
+
+.flashcard-back {
+    transform: rotateY(180deg);
+}
+
+.flashcard.flipped {
+    transform: rotateY(180deg);
+}
+
+.flashcard-front, .flashcard-back {
+    display: flex;
+    position: absolute;
+    font-family: 'DM Sans';
+    backface-visibility: hidden;
+    font-size: 20px;
+    padding: 20px;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background-color: navajowhite;
+    border: lightgray 2px solid;
+    border-radius: 20px;
+    box-sizing: border-box;
+    inset: 0;
+    overflow-y: auto;
 }

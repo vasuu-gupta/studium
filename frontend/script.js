@@ -7,6 +7,8 @@ const back = document.querySelector(".back")
 const forward = document.querySelector(".forward")
 const coming_soon = document.querySelector(".coming-soon")
 const flashcard_area = document.querySelector(".flashcard-area")
+const flashcard_front = document.querySelector(".flashcard-front")
+const flashcard_back = document.querySelector(".flashcard-back")
 
 let lastClicked = null
 let current_card = null
@@ -24,22 +26,14 @@ async function flashcards() {
 
 function update_card() {
     current_card = cards[pos]
-    flashcard.textContent = current_card["front"]
+    flashcard_front.textContent = current_card["front"]
+    flashcard_back.textContent = current_card["back"]
+    if (flashcard.classList.contains("flipped")) {
+        flashcard.classList.remove("flipped")
+    }
 }
 
 flashcards()
-
-// notes_button.addEventListener("click", function() {
-//     console.log("notes")
-// })
-
-// quiz_button.addEventListener("click", function(){
-//     console.log("quiz")
-// })
-
-// flashcards_button.addEventListener("click", function(){
-//     console.log("flashcards")
-// })
 
 buttons.forEach(button => {button.addEventListener("click", function(){
 
@@ -63,19 +57,9 @@ buttons.forEach(button => {button.addEventListener("click", function(){
     }
 })})
 
-buttons.forEach(button => button.addEventListener("mouseenter", function(){
-    
-}))
 
 flashcard.addEventListener("click", function(){
-
-    if (flashcard.textContent == current_card["front"]) {
-        flashcard.textContent = (current_card["back"])
-    } 
-    
-    else if (flashcard.textContent == (current_card["back"])) {
-        flashcard.textContent = (current_card["front"])
-    }
+    flashcard.classList.toggle("flipped")
     
 })
 
