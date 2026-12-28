@@ -1,16 +1,10 @@
-const notes_button = document.querySelector(".notes")
-const quiz_button = document.querySelector(".quiz")
-const flashcards_button = document.querySelector(".flashcards")
-const buttons = document.querySelectorAll(".button")
 const flashcard = document.querySelector(".flashcard")
 const back = document.querySelector(".back")
 const forward = document.querySelector(".forward")
-const coming_soon = document.querySelector(".coming-soon")
 const flashcard_area = document.querySelector(".flashcard-area")
 const flashcard_front = document.querySelector(".flashcard-front")
 const flashcard_back = document.querySelector(".flashcard-back")
 
-let lastClicked = null
 let current_card = null
 let cards = null
 let pos = 0
@@ -18,7 +12,8 @@ let pos = 0
 async function flashcards() {
     const file_name = await fetch("../output/bridge.json")
     const file = await file_name.json()
-    const content = await fetch(`../output/${file["latest"]}_flashcards.json`)
+
+    const content = await fetch(`../output/${file["latest-flashcards"]}_flashcards.json`)
     cards = await content.json()
 
     update_card()
@@ -34,28 +29,6 @@ function update_card() {
 }
 
 flashcards()
-
-buttons.forEach(button => {button.addEventListener("click", function(){
-
-    if (lastClicked) {
-        lastClicked.classList.remove("selected")
-    }
-
-    button.classList.add("selected");
-    lastClicked = button
-
-    if ((lastClicked) == flashcards_button) {
-        if (flashcard_area.classList.contains("hidden")) {
-            flashcard_area.classList.remove("hidden")
-        }
-        coming_soon.classList.add("hidden")
-    }
-
-    else {
-        flashcard_area.classList.add("hidden")
-        coming_soon.classList.remove("hidden")
-    }
-})})
 
 
 flashcard.addEventListener("click", function(){
@@ -81,7 +54,5 @@ forward.addEventListener("click", function() {
 
     update_card()
 })
-
-coming_soon.classList.add("hidden")
 
 flashcards_button.click()

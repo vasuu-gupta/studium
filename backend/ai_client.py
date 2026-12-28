@@ -1,7 +1,6 @@
 from google import genai #The AI
 from dotenv import load_dotenv #For the API key
 
-
 load_dotenv()
 
 def generate_material(text, prompt):

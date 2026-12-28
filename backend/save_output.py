@@ -6,6 +6,7 @@ def save_material(path, material, material_type):
 
     if material_type == "flashcards":
         output_name = f"{pdf_name}_{material_type}.json"
+
     else:
         output_name = f"{pdf_name}_{material_type}.md"
 
@@ -13,5 +14,6 @@ def save_material(path, material, material_type):
         file.write(material)
 
     with open("output/bridge.json","w") as file:
-        file.write('{"latest" : "' + pdf_name + '"}')
+        file.write('{"latest-' + material_type + '" : "' + pdf_name + '"}')
+
     print(f"{material_type} saved at output/{output_name}")
