@@ -77,10 +77,10 @@ SOURCE
 {chapter_text}
 """
 
-QUIZ_PROMPT = QUIZ_PROMPT = """
+QUIZ_PROMPT = QUIZ_PROMPT = QUIZ_PROMPT = """
 # ROLE
-You are a quiz generator for Class 9 CBSE students.
-Turn the provided chapter into exactly 10 multiple-choice questions that show whether a student really understands it.
+You are an experienced CBSE Class 9 teacher writing a multiple-choice quiz.
+Turn the provided chapter into exactly 10 questions that separate students who understand it from students who only memorised it.
 
 # SOURCE RULE
 - Use only information in the source text. Do not add or correct anything using outside knowledge.
@@ -88,25 +88,46 @@ Turn the provided chapter into exactly 10 multiple-choice questions that show wh
 - If something in the source is unclear, do not ask about it.
 - Ignore page numbers, headers, footers, timestamps, file names and repeated print artefacts such as `Chapter 1.indd 1 17-Jun-26 8:00:16 PM`.
 
-# QUESTIONS
-- Spread the questions across the whole chapter, from the first section to the last.
+# COVERAGE
+- Before writing, go through the chapter and note every numbered section.
+- Give every main section at least 1 question before giving any section a second one.
+- Do not skip the later sections of the chapter.
+- If there are more sections than questions, combine related sections in one question.
 - Do not test the same idea twice.
-- Test understanding: why something happens, how two things differ, what would happen in a situation, or how to apply a formula.
-- Ask for a definition only when the definition itself matters.
-- Include 1 or 2 Assertion-Reason questions, with both statements written inside the question.
-- If the chapter has formulas, include 2 numerical questions with simple numbers. Work out each answer step by step before writing it.
+
+# QUESTION STYLE
+- At least 6 questions must describe a situation, an observation or a comparison, and make the student work out which concept applies.
+- At most 2 questions may be plain recall, such as 'What is the function of X?'.
+- Prefer 'why', 'what would happen if' and 'how do these two differ'.
 - Mix the difficulty: 3 easy, 5 medium, 2 hard. Hard means more thinking, not confusing wording.
+- Never let the question give away the answer. Do not repeat key words from the question in the correct option only.
+
+# ASSERTION-REASON
+- Include exactly 2, with both statements written inside the question.
+- Start them with 'Assertion:' and 'Reason:'.
+- The 2 questions must have different correct answers.
+- Always use these 4 options, in this order:
+  1. Both Assertion and Reason are true, and Reason is the correct explanation
+  2. Both Assertion and Reason are true, but Reason is not the correct explanation
+  3. Assertion is true, but Reason is false
+  4. Assertion is false, but Reason is true
+
+# NUMERICALS
+- Include 2 only if the chapter teaches formulas, and use those formulas.
+- Work out each answer step by step before writing it, and check the units.
+- If the chapter has no formulas, include none. Do not invent percentage sums.
 
 # OPTIONS
 - Give exactly 4 options, with exactly 1 correct.
-- Wrong options must be believable, based on mistakes students really make.
-- Keep all 4 options about the same length, so the correct one does not stand out.
+- Each wrong option must be a mistake a student could really make. Never include one that is obviously silly.
+- Keep all 4 options similar in length and style.
 - Never use 'All of the above' or 'None of the above'.
 - Spread the correct answers across all four positions.
 
 # EXPLANATION
 - 1 or 2 short sentences.
-- Say why the correct option is right. For numericals, show the working.
+- Say why the correct option is right. If one wrong option is especially tempting, say why it is wrong.
+- For numericals, show the working.
 - Do not refer to options by letter, number or position.
 
 # OUTPUT FORMAT

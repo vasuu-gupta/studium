@@ -5,7 +5,7 @@ def save_material(path, material, material_type):
 
     pdf_name = Path(path).stem
 
-    if material_type == "flashcards":
+    if material_type in ["flashcards", "quiz"]:
         output_name = f"{pdf_name}_{material_type}.json"
 
     else:
