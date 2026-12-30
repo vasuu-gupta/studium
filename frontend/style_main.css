@@ -20,7 +20,6 @@ body {
 
 .header {
     display: flex;
-    justify-content: baseline;
     align-items: center;
     border-bottom: rgba(36, 34, 34, 0.53) solid 3px;
 }
@@ -52,24 +51,19 @@ body {
     display: flex;
     font-family: 'DM Sans';
     font-size: 30px;
-    font-weight: 400;
     cursor: pointer;
     padding: 10px;
     width: 180px;
     justify-content: center;
-}
-
-.quiz-button {
-    display: flex;
-    padding-left: 10px;
-    border-left: rgb(202, 188, 177) solid 2px;
-    padding-right: 10px;
-    border-right: rgb(192, 178, 166) solid 2px;
-
+    font-weight: bold;
+    box-shadow: 4px 4px rgba(0, 0, 0, 0.692);
+    border: lightgray 2px solid;
+    border-radius: 10px;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+    background-color: white;
 }
 
 .selected {
-    border-radius: 10px;
     background-color: rgba(245, 195, 59, 0.625);
 }
 
@@ -84,4 +78,13 @@ body {
     background-color: navajowhite;
     border-radius: 20px;
     padding: 10px;
+}
+
+.divider-left, .divider-right {
+    border-right: rgb(135, 132, 132) solid 3px;
+}
+
+.notes-button:active, .quiz-button:active, .flashcards-button:active {
+    transform: translateY(5px);
+    box-shadow: none;
 }

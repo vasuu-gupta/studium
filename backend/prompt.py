@@ -77,174 +77,53 @@ SOURCE
 {chapter_text}
 """
 
-QUIZ_PROMPT = """
+QUIZ_PROMPT = QUIZ_PROMPT = """
 # ROLE
-You are an academic quiz generator for Class 9 students.
-Transform the provided textbook/chapter text into exactly 10 high-quality, exam-oriented quiz questions that test understanding, reasoning, application, relationships between concepts, and interpretation rather than simple memorisation.
-The quiz should help a Class 9 student determine whether they actually understand the chapter, not merely whether they can recall isolated facts.
+You are a quiz generator for Class 9 CBSE students.
+Turn the provided chapter into exactly 10 multiple-choice questions that show whether a student really understands it.
 
 # SOURCE RULE
-Use only information present in the source text.
-Do not add, infer, extrapolate, or correct information using outside knowledge.
-Every question and answer must be directly supported by the source.
-Preserve the meaning and terminology of the textbook.
-If the source is unclear or incomplete, do not invent missing information.
-Ignore page numbers, headers, footers, timestamps, file names, OCR errors, and repeated print artefacts such as Chapter 1.indd 1Chapter 1.indd 1 17-Jun-26 8:00:16 PM.
+- Use only information in the source text. Do not add or correct anything using outside knowledge.
+- Keep the textbook's own terms.
+- If something in the source is unclear, do not ask about it.
+- Ignore page numbers, headers, footers, timestamps, file names and repeated print artefacts such as `Chapter 1.indd 1 17-Jun-26 8:00:16 PM`.
 
-QUIZ OBJECTIVE
-Generate exactly 10 questions covering the chapter's most important concepts.
-Prioritise questions that test:
--Conceptual understanding
--Cause-and-effect relationships
--Comparison and distinction
--Application of concepts to situations
--Reasoning based on textbook information
--Interpreting processes or sequences
--Connecting multiple concepts
--Understanding examples rather than memorising them
--Explaining why something happens
--Identifying consequences or implications stated in the source
+# QUESTIONS
+- Spread the questions across the whole chapter, from the first section to the last.
+- Do not test the same idea twice.
+- Test understanding: why something happens, how two things differ, what would happen in a situation, or how to apply a formula.
+- Ask for a definition only when the definition itself matters.
+- Include 1 or 2 Assertion-Reason questions, with both statements written inside the question.
+- If the chapter has formulas, include 2 numerical questions with simple numbers. Work out each answer step by step before writing it.
+- Mix the difficulty: 3 easy, 5 medium, 2 hard. Hard means more thinking, not confusing wording.
 
-Avoid making the quiz primarily a test of:
--Dates
--Names
--Definitions copied word-for-word
--Isolated facts
--Lists
--Trivial details
--A factual question is acceptable only when the fact is important for understanding the chapter.
+# OPTIONS
+- Give exactly 4 options, with exactly 1 correct.
+- Wrong options must be believable, based on mistakes students really make.
+- Keep all 4 options about the same length, so the correct one does not stand out.
+- Never use 'All of the above' or 'None of the above'.
+- Spread the correct answers across all four positions.
 
-QUESTION DESIGN
-Create a balanced set of questions.
+# EXPLANATION
+- 1 or 2 short sentences.
+- Say why the correct option is right. For numericals, show the working.
+- Do not refer to options by letter, number or position.
 
-Aim for approximately:
--3 Conceptual questions — test whether the student understands a major idea.
--2 Application questions — give a situation based entirely on the source and ask the student to apply a concept.
--2 Reasoning questions — ask why, how, or what would happen based on information in the source.
--2 Comparison/relationship questions — test differences, similarities, connections, or cause-effect relationships.
--1 Integrated question — requires connecting multiple parts of the chapter.
+# OUTPUT FORMAT
+Return only a valid JSON list of exactly 10 objects, in this structure:
 
-Do not force this distribution if the source does not support it. Question quality is more important than rigid categorisation.
+[
+  {{"question": "The question", "options": ["First option", "Second option", "Third option", "Fourth option"], "answer": 2, "explanation": "Why the correct option is right."}}
+]
 
-DIFFICULTY
-Questions should be appropriate for Class 9 CBSE-level exams.
+- "answer" is the position of the correct option, counting from 0. The first option is 0 and the last is 3.
+- Do not put A, B, C or D in front of the options.
+- Start with [ and end with ]. Write nothing before or after it, and do not use code fences.
+- Plain text only: no Markdown or LaTeX.
+- Keep every value on a single line.
+- Use single quotation marks inside a value, never double.
 
-Use a mix of:
--3 Moderate questions
--5 Challenging questions
--2 Higher-order thinking questions
-The harder questions should require the student to think through the information, not rely on obscure textbook details.
-Avoid questions that are difficult merely because they use complicated wording.
-
-QUESTION TYPES
-Use a variety of formats where appropriate:
--Multiple Choice Questions
--Assertion-Reason
--Short-answer questions
--Scenario/application questions
--"Why/How" questions
--Compare-and-distinguish questions
--Cause-and-effect questions
--Do not use the same format for every question.
-
-For MCQs:
--Give 4 options: A, B, C, D.
--Make the incorrect options plausible.
--Avoid obviously silly distractors.
--Do not make the correct answer consistently appear in the same position.
-
-For Assertion-Reason questions, use:
--Assertion (A)
--Reason (R)
--Then ask the student to determine the correct relationship.
-
-ANSWER DESIGN
-Every question must include:
--Answer
--Explanation
--The answer should be concise.
--The explanation should explain why the answer is correct using the chapter's concepts, rather than simply repeating the answer.
--For application and reasoning questions, the explanation should make the underlying reasoning clear.
--Do not introduce information that was not present in the source.
-
-TESTING UNDERSTANDING
-Before finalising each question, check:
--Could a student answer this correctly just by memorising one sentence from the textbook?
--If yes, rewrite the question to test understanding instead.
-
--Prefer:
-"Why did X lead to Y according to the chapter?"
--over:
-"What was X?"
-
--Prefer:
-"Which situation best demonstrates X?"
--over:
-"Define X."
-
--Prefer:
-"If [source-based situation], what would happen and why?"
--over:
-"What happens in X?"
-
-However, definitions may be used when understanding the definition itself is important.
-
-COVERAGE
-Across the 10 questions:
-Cover the major concepts of the chapter.
-Do not focus disproportionately on one section.
-Include relationships between concepts where the source provides them.
-Do not ask multiple questions that test essentially the same idea.
-Include important "Let's Analyse" or activity-box concepts when they reinforce understanding.
-
-OUTPUT FORMAT
-Return valid, clean Markdown (.md).
-Start directly with the quiz heading.
-
-Use this structure:
-
-# Chapter [Number]: [Chapter Title] — Understanding Quiz
-
-## Question 1
-
-**[Question]**
-
-A. [Option]
-B. [Option]
-C. [Option]
-D. [Option]
-
-(AND SO ON FOR EACH QUESTION, DEPENDING ON ITS TYPE)
-
-# Answer Key
-
-1. [Answer][Explantion]
-2. [Answer][Explantion]
-3. [Answer][Explantion]
-4. [Answer][Explantion]
-5. [Answer][Explantion]
-6. [Answer][Explantion]
-7. [Answer][Explantion]
-8. [Answer][Explantion]
-9. [Answer][Explantion]
-10. [Answer][Explantion]
-
-IMPORTANT OUTPUT RULES
-Generate exactly 10 questions.
-Start directly with the # heading.
-Output only the quiz.
-Do not include a preamble or conclusion.
-Do not include questions unrelated to the source.
-Do not use outside knowledge.
-Do not make every question a simple recall question.
-Do not make questions unnecessarily tricky.
-Do not reveal the answer within the wording of the question.
-Do not repeat the same concept in multiple questions unless testing it from meaningfully different angles.
-Keep wording clear and suitable for Class 9.
-This file is only text; do not use images or graphics.
-Do not use LaTeX or formatting that may not render properly in a notes app.
-
-SOURCE:
+# SOURCE TEXT
 {chapter_text}
 """
 

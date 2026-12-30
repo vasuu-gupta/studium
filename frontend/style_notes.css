@@ -17,6 +17,7 @@
     width: 850px;
     border-radius: 20px;
     border: 2px lightgray solid;
+    box-shadow: 5px 5px black;
 }
 
 .notes blockquote {
