@@ -7,6 +7,7 @@
     <link rel="icon" href="./assets/favicon.png">
     <link rel="stylesheet" href="style_notes.css">
     <link rel = "stylesheet" href = "style_flashcards.css">
+    <link rel="stylesheet" href="style_quiz.css">
     <link rel = "stylesheet" href = "style_main.css">
 </head>
 <body>
@@ -45,13 +46,26 @@
                 <div class="notes"></div>
             </div>
             
-            <div class="coming-soon">Coming Soon!</div>
+            <div class="quiz-area">
+                <div class="question"></div>
+                <div class="answer-a"></div>
+                <div class="answer-b"></div>
+                <div class="answer-c"></div>
+                <div class="answer-d"></div>
+                <div class="explanation"></div>
+                <div class="quiz-arrows">
+                    <div class="quiz-back"><</div>
+                    <div class="check-answer">Check Answer</div>
+                    <div class="quiz-forward">></div>
+                </div>
+            </div>
         </div>
 
     </div>
     <script src="https://cdn.jsdelivr.net/npm/marked/lib/marked.umd.js" defer></script>
-    <script src = "script_main.js" defer></script>
     <script src="script_flashcards.js" defer></script>
     <script src="script_notes.js" defer></script>
+    <script src="script_quiz.js" defer></script>
+    <script src = "script_main.js" defer></script>
 </body>
 </html>

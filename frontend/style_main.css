@@ -71,15 +71,6 @@ body {
     display:none;
 }
 
-.coming-soon {
-    font-family: 'Baloo 2';
-    font-size: 50px;
-    border: 2px solid lightslategray;
-    background-color: navajowhite;
-    border-radius: 20px;
-    padding: 10px;
-}
-
 .divider-left, .divider-right {
     border-right: rgb(135, 132, 132) solid 3px;
 }

@@ -7,12 +7,12 @@ const flashcard_back = document.querySelector(".flashcard-back")
 
 let current_card = null
 let cards = null
-let pos = 0
+let flashcard_pos = 0
 
-async function flashcards() {
+async function load_flashcards() {
     const file_name = await fetch("../output/bridge.json")
     const file = await file_name.json()
-
+    
     const content = await fetch(`../output/${file["latest-flashcards"]}_flashcards.json`)
     cards = await content.json()
 
@@ -20,7 +20,7 @@ async function flashcards() {
 }
 
 function update_card() {
-    current_card = cards[pos]
+    current_card = cards[flashcard_pos]
     flashcard_front.textContent = current_card["front"]
     flashcard_back.textContent = current_card["back"]
     if (flashcard.classList.contains("flipped")) {
@@ -28,7 +28,7 @@ function update_card() {
     }
 }
 
-flashcards()
+load_flashcards()
 
 
 flashcard.addEventListener("click", function(){
@@ -37,19 +37,19 @@ flashcard.addEventListener("click", function(){
 })
 
 back.addEventListener("click", function() {
-    pos = pos - 1
-    if (cards[pos] == null) {
-        pos = (cards.length) - 1
+    flashcard_pos = flashcard_pos - 1
+    if (cards[flashcard_pos] == null) {
+        flashcard_pos = (cards.length) - 1
     }
 
     update_card()
 })
 
 forward.addEventListener("click", function() {
-    pos = pos + 1
+    flashcard_pos = flashcard_pos + 1
 
-    if (cards[pos] == null) {
-        pos = 0
+    if (cards[flashcard_pos] == null) {
+        flashcard_pos = 0
     }
 
     update_card()

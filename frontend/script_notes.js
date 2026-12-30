@@ -1,4 +1,5 @@
 const notes_text = document.querySelector(".notes")
+const notes_area = document.querySelector(".notes-area")
 
 async function load_notes() {
     const file_name = await fetch("../output/bridge.json")
@@ -10,5 +11,3 @@ async function load_notes() {
 }
 
 load_notes()
-
-notes_button.click()
