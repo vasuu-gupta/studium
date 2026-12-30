@@ -22,7 +22,7 @@ body {
     display: flex;
     justify-content: baseline;
     align-items: center;
-    border-bottom: rgb(226, 215, 206) solid 3px;
+    border-bottom: rgb(36, 34, 34) solid 3px;
 }
 
 .header .title {
@@ -48,7 +48,7 @@ body {
     justify-content: center;
 }
 
-.notes, .quiz, .flashcards{
+.notes-button, .quiz-button, .flashcards-button{
     display: flex;
     font-family: 'DM Sans';
     font-size: 30px;
@@ -59,7 +59,7 @@ body {
     justify-content: center;
 }
 
-.quiz {
+.quiz-button {
     display: flex;
     padding-left: 10px;
     border-left: rgb(202, 188, 177) solid 2px;
@@ -70,7 +70,7 @@ body {
 
 .selected {
     border-radius: 10px;
-    background-color: gray;
+    background-color: rgba(245, 195, 59, 0.625);
 }
 
 .hidden {

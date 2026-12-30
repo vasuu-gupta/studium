@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Studium</title>
     <link rel="icon" href="./assets/favicon.png">
+    <link rel="stylesheet" href="style_notes.css">
     <link rel = "stylesheet" href = "style_flashcards.css">
     <link rel = "stylesheet" href = "style_main.css">
 </head>
@@ -21,9 +22,9 @@
         
         <div class="body">
             <div class="content">
-                <div class="notes button">Notes</div>
-                <div class="quiz button">Quiz</div>
-                <div class="flashcards button">Flashcards</div>
+                <div class="notes-button">Notes</div>
+                <div class="quiz-button">Quiz</div>
+                <div class="flashcards-button">Flashcards</div>
             </div>
 
             <div class="flashcard-area">
@@ -37,13 +38,18 @@
                     <div class="forward">></div>
                 </div>
             </div>
+
+            <div class="notes-area">
+                <div class="notes"></div>
+            </div>
             
             <div class="coming-soon">Coming Soon!</div>
         </div>
 
     </div>
-
+    <script src="https://cdn.jsdelivr.net/npm/marked/lib/marked.umd.js" defer></script>
     <script src = "script_main.js" defer></script>
     <script src="script_flashcards.js" defer></script>
+    <script src="script_notes.js" defer></script>
 </body>
 </html>
