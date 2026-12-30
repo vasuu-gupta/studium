@@ -10,3 +10,5 @@ async function load_notes() {
 }
 
 load_notes()
+
+notes_button.click()

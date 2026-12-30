@@ -22,7 +22,7 @@ body {
     display: flex;
     justify-content: baseline;
     align-items: center;
-    border-bottom: rgb(36, 34, 34) solid 3px;
+    border-bottom: rgba(36, 34, 34, 0.53) solid 3px;
 }
 
 .header .title {

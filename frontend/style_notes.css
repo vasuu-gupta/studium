@@ -13,8 +13,39 @@
     box-sizing: border-box;    
     line-height: 1.6;          
     background-color: white;
-    height: 500px;
-    width: 800px;
+    height: 630px;
+    width: 850px;
     border-radius: 20px;
     border: 2px lightgray solid;
+}
+
+.notes blockquote {
+    background-color: rgba(246, 221, 136, 0.621);
+    border-left: 3px solid lightgray;
+    padding: 10px 20px;
+    margin: 20px 0;                 
+    border-radius: 10px;
+}
+
+.notes h1 {
+    background-color: rgba(255, 225, 0, 0.677);
+    border-radius: 10px;
+    padding: 8px 20px;
+    font-size: 28px;
+}
+
+.notes h2 {
+    border-bottom: 3px lightgray solid;
+    border-radius: 5px;
+    padding-right: 5px;
+    text-align: center;
+    margin-top: 50px;
+}
+
+.notes strong {
+    font-size: large;
+}
+
+.notes h3 {
+    font-style: italic;
 }

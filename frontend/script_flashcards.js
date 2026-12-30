@@ -54,5 +54,3 @@ forward.addEventListener("click", function() {
 
     update_card()
 })
-
-flashcards_button.click()
