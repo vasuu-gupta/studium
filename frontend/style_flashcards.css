@@ -1,55 +1,19 @@
-.flashcard {
-    display: flex;
-    margin: 10px;
-    justify-self: center;
-    align-self: center;
-    height: 280px;
-    width: 500px;
-    justify-content: center;
-    align-items: center;
-    position: relative;
-    transform-style: preserve-3d;
-    transition: transform 0.55s cubic-bezier(0.65, 0, 0.35, 1);
-    cursor: pointer;
-}
-
-.arrows {
-    width: 500px;
-    display: flex;
-    gap: 300px;
-    justify-content: center;
-    align-items: center;
-    height: 30px;
-    margin-top: 20px;
-}
-
-.back, .forward {
-    font-family: 'Baloo 2';
-    font-size: 30px;
-    display: flex;
-    border: 2px rgba(0, 0, 0, 0.777) solid;
-    width : 50px;
-    height: 50px;
-    align-items: center;
-    justify-content: center;
-    background-color: rgb(255, 255, 255);
-    border-radius: 15px;
-    transition: transform 0.1s ease, box-shadow 0.1s ease;
-    box-shadow: 4px 4px rgba(0, 0, 0, 0.692);
-    cursor: pointer;
-}
-
 .flashcard-area {
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
-    gap: 10px;
-    perspective: 900px;
+    gap: 30px;
+    padding-top: 10px;
+    perspective: 1200px;
 }
 
-.flashcard-back {
-    transform: rotateY(180deg);
+.flashcard {
+    position: relative;
+    width: 620px;
+    height: 340px;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    transition: transform 0.55s cubic-bezier(0.65, 0, 0.35, 1);
 }
 
 .flashcard.flipped {
@@ -57,24 +21,87 @@
 }
 
 .flashcard-front, .flashcard-back {
-    display: flex;
     position: absolute;
-    font-family: 'DM Sans';
-    backface-visibility: hidden;
-    font-size: 20px;
-    padding: 20px;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    background-color: white;
-    border: rgb(36, 34, 34) 2px solid;
-    border-radius: 20px;
-    box-sizing: border-box;
     inset: 0;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: safe center;
+    padding: 58px 44px 40px;
     overflow-y: auto;
+    font-family: 'DM Sans';
+    font-size: 21px;
+    line-height: 1.5;
+    text-align: center;
+    border: var(--edge);
+    border-radius: 22px;
+    box-shadow: 0 7px rgba(0, 0, 0, 0.692);
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
 }
 
-.forward:active, .back:active {
+.flashcard-front::before, .flashcard-back::before {
+    position: absolute;
+    top: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 2px 14px;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    border-radius: 20px;
+}
+
+.flashcard-front {
+    font-size: 25px;
+    font-weight: bold;
+    background-color: white;
+}
+
+.flashcard-front::before {
+    content: "QUESTION";
+    background-color: var(--yellow);
+}
+
+.flashcard-back {
+    background-color: var(--yellow);
+    transform: rotateY(180deg);
+}
+
+.flashcard-back::before {
+    content: "ANSWER";
+    background-color: white;
+}
+
+.arrows {
+    display: flex;
+    justify-content: space-between;
+    width: 620px;
+}
+
+.back, .forward {
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 54px;
+    height: 54px;
+    font-family: 'Baloo 2';
+    font-size: 30px;
+    background-color: white;
+    border: var(--edge);
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
+}
+
+.back:hover, .forward:hover {
+    background-color: var(--pale-yellow);
+}
+
+.back:active, .forward:active {
     transform: translate(4px, 4px);
     box-shadow: none;
 }

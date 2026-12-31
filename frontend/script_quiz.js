@@ -4,11 +4,13 @@ const answers = document.querySelectorAll("[class*='answer-']")
 const quiz_forward = document.querySelector(".quiz-forward")
 const quiz_back = document.querySelector(".quiz-back")
 const check_answer = document.querySelector(".check-answer")
+const explanation = document.querySelector(".explanation")
 
 let quiz_pos = 0
 let questions = null
 let answer_bank = null
 let selected_answer = null
+let checked = null
 
 async function load_quiz() {
     const file_name = await fetch("../output/bridge.json")
@@ -21,14 +23,25 @@ async function load_quiz() {
 }
 
 function load_question() {
+    answers.forEach(answer => {
+        answer.classList.remove("wrong", "correct", "picked")
+    })
+
+    selected_answer = null
+    checked = null
     question.textContent = (`${quiz_pos + 1}. ${questions[quiz_pos]["question"]}`)
 
     answer_bank = (questions[quiz_pos]["options"])
-    let i = 0
-    answers.forEach(answer => {
+    answers.forEach((answer, i) => {
         answer.textContent = answer_bank[i]
-        i++
     })
+
+    explanation.textContent = (questions[quiz_pos]["explanation"])
+    answers[(questions[quiz_pos]["answer"])].after(explanation)
+    explanation.classList.add("hidden")
+    answers[(questions[quiz_pos]["answer"])].append(explanation)
+    
+
 }
 
 quiz_back.addEventListener("click", function() {
@@ -50,27 +63,39 @@ quiz_forward.addEventListener("click", function() {
     load_question()
 })
 
-answers.forEach(answer => {
+answers.forEach((answer, index) => {
     answer.addEventListener("click", function() {
-        selected_answer = answer.textContent
+        if (checked != true) {
+            answers.forEach(answer => {
+                answer.classList.remove("picked")
+            })
+            selected_answer = index
+            answer.classList.add("picked")
+        }
     })
 })
 
-check_answer.addEventListener("click", function() {
-    if (selected_answer == null) {
-        console.log("please pick smt u imbicile")
+function reveal() {
+    answers[selected_answer].classList.remove("picked")
+    if (selected_answer != questions[quiz_pos]["answer"]) {
+        answers[selected_answer].classList.add("wrong")
     }
+    answers[(questions[quiz_pos]["answer"])].classList.add("correct")
+    explanation.classList.remove("hidden")
+}
 
-    else {
-        if (selected_answer == answer_bank[questions[quiz_pos]["answer"]]) {
-            console.log("correct")
-            console.log(questions[quiz_pos]["explanation"])
+check_answer.addEventListener("click", function() {
+    if (checked != true) {
+        if (selected_answer == null) {
+            console.log("please pick smt u imbicile")
         }
+
         else {
-            console.log("wrong")
-            console.log(questions[quiz_pos]["explanation"])
+            reveal()
+            checked = true
         }
     }
+    
 })
 
 load_quiz()

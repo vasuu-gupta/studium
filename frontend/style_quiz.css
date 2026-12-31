@@ -1,0 +1,173 @@
+.quiz-area {
+    font-family: 'DM Sans';
+    display: flex;
+    flex-direction: column;
+    width: 850px;
+    gap: 14px;
+    counter-reset: option;
+}
+
+.quiz-area * {
+    box-sizing: border-box;
+}
+
+.question {
+    font-weight: bold;
+    font-size: 20px;
+    line-height: 1.5;
+    background-color: white;
+    border: 2px lightgray solid;
+    border-left: 8px var(--yellow) solid;
+    border-radius: 15px;
+    padding: 18px 24px;
+    margin-bottom: 6px;
+}
+
+[class*='answer-'] {
+    position: relative;
+    padding: 14px 20px 14px 62px;
+    line-height: 1.5;
+    cursor: pointer;
+    background-color: white;
+    border: 2px lightgray solid;
+    border-radius: 12px;
+    transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease, opacity 0.2s ease;
+}
+
+/* the A, B, C, D circles */
+[class*='answer-']::before {
+    counter-increment: option;
+    content: counter(option, upper-alpha);
+    position: absolute;
+    left: 16px;
+    top: 11px;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 15px;
+    border: 2px lightgray solid;
+    border-radius: 50%;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+[class*='answer-']:hover {
+    transform: translateX(5px);
+    border-color: var(--yellow);
+}
+
+.picked {
+    background-color: var(--pale-yellow);
+    border-color: var(--yellow);
+}
+
+.picked::before {
+    background-color: var(--yellow);
+    border-color: var(--yellow);
+}
+
+/* after checking: options stop moving, the other two fade */
+.quiz-area:has(.correct) [class*='answer-'] {
+    cursor: default;
+    transform: none;
+}
+
+.quiz-area:has(.correct) [class*='answer-']:not(.correct, .wrong) {
+    opacity: 0.5;
+    border-color: lightgray;
+}
+
+.quiz-area .correct {
+    background-color: var(--pale-green);
+    border-color: var(--green);
+    animation: pop 0.3s ease;
+}
+
+.correct::before {
+    content: "✓";
+    color: white;
+    background-color: var(--green);
+    border-color: var(--green);
+}
+
+.quiz-area .wrong {
+    background-color: var(--pale-red);
+    border-color: var(--red);
+    animation: shake 0.35s ease;
+}
+
+.wrong::before {
+    content: "✕";
+    color: white;
+    background-color: var(--red);
+    border-color: var(--red);
+}
+
+.explanation {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 2px dashed rgba(76, 175, 100, 0.45);
+    font-size: 15px;
+    animation: appear 0.4s ease;
+}
+
+.quiz-arrows {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 10px 0 30px;
+}
+
+.quiz-back, .quiz-forward, .check-answer {
+    font-family: 'Baloo 2';
+    font-size: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    height: 54px;
+    background-color: white;
+    border: var(--edge);
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.1s ease, box-shadow 0.1s ease, opacity 0.2s ease, background-color 0.15s ease;
+}
+
+.quiz-back:hover, .quiz-forward:hover {
+    background-color: var(--pale-yellow);
+}
+
+.check-answer {
+    width: 230px;
+    font-size: 26px;
+    font-weight: bold;
+    background-color: var(--yellow);
+}
+
+.quiz-back:active, .quiz-forward:active, .check-answer:active {
+    transform: translate(4px, 4px);
+    box-shadow: none;
+}
+
+.quiz-area:has(.correct) .check-answer {
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+@keyframes pop {
+    50% { transform: scale(1.02); }
+}
+
+@keyframes shake {
+    25% { transform: translateX(-6px); }
+    50% { transform: translateX(6px); }
+    75% { transform: translateX(-3px); }
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(-6px); }
+}
