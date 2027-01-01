@@ -21,6 +21,7 @@
     border-radius: 15px;
     padding: 18px 24px;
     margin-bottom: 6px;
+    box-shadow: var(--shadow);
 }
 
 [class*='answer-'] {
@@ -32,6 +33,7 @@
     border: 2px lightgray solid;
     border-radius: 12px;
     transition: transform 0.12s ease, background-color 0.15s linear, border-color 0.15s ease, opacity 0.2s ease;
+    box-shadow: var(--shadow);
 }
 
 [class*='answer-']::before {
@@ -53,7 +55,7 @@
 }
 
 [class*='answer-']:hover {
-    transform: translateX(5px);
+    transform: rotate(-1deg);
     border-color: var(--yellow);
 }
 
@@ -147,11 +149,6 @@
     background-color: var(--yellow);
 }
 
-.quiz-back:active, .quiz-forward:active, .check-answer:active {
-    transform: translate(4px, 4px);
-    box-shadow: none;
-}
-
 .quiz-area:has(.correct) .check-answer {
     opacity: 0.4;
     pointer-events: none;
@@ -169,4 +166,25 @@
 
 @keyframes appear {
     from { opacity: 0; transform: translateY(-6px); }
+}
+
+.quiz-back:hover {
+    transform: rotate(-5deg);
+}
+
+.quiz-forward:hover {
+    transform: rotate(5deg);
+}
+
+.quiz-back:active, .quiz-forward:active, .check-answer:active {
+    transform: translate(4px, 4px);
+    box-shadow: none;
+}
+
+.check-answer:hover {
+    animation: shake 0.5s ease infinite;
+}
+
+.check-answer:active {
+    animation: none;
 }

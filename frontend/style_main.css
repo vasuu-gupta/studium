@@ -65,15 +65,18 @@ body {
     width: 180px;
     justify-content: center;
     font-weight: bold;
-    box-shadow: 4px 4px rgba(0, 0, 0, 0.692);
+    box-shadow: var(--shadow);
     border: lightgray 2px solid;
     border-radius: 10px;
     transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
     background-color: white;
+    -webkit-user-select: none;
+    user-select: none;
 }
 
 .notes-button:hover, .quiz-button:hover, .flashcards-button:hover {
     background-color: var(--pale-yellow);
+    transform: rotate(-3deg);
 }
 
 .content .selected {
@@ -91,4 +94,71 @@ body {
 .notes-button:active, .quiz-button:active, .flashcards-button:active {
     transform: translate(4px, 4px);
     box-shadow: none;
+}
+
+.resources {
+    font-family: 'DM Sans';
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px 30px;
+    padding: 10px 20px;
+}
+
+.resources a {
+    font-size: 18px;
+    font-weight: bold;
+    color: black;
+    text-decoration: underline 3px var(--yellow);
+    text-underline-offset: 5px;
+}
+
+.resources a:hover {
+    background-color: var(--yellow);
+}
+
+.legal-text {
+    width: 100%;
+    text-align: right;
+    font-size: 13px;
+    color: rgb(100, 100, 100);
+}
+
+.legal-text span {
+    font-size: 10px;
+}
+
+.contact-me:hover, .send-feedback:hover {
+    animation: shake 0.1s ease infinite;
+}
+
+.title:hover {
+    animation: spaz 0.5s ease infinite;
+}
+
+.logo:hover {
+    animation: spin 0.1s ease infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes spaz {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.2);
+    }
+
+    100% {
+        transform: scale(1);
+    }
 }

@@ -92,13 +92,31 @@
     cursor: pointer;
     user-select: none;
     transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
+    -webkit-user-select: none;
+    user-select: none;
 }
 
 .back:hover, .forward:hover {
     background-color: var(--pale-yellow);
 }
 
+.back:hover {
+    transform: rotate(-5deg);
+}
+
+.forward:hover {
+    transform: rotate(5deg);
+}
+
 .back:active, .forward:active {
     transform: translate(4px, 4px);
     box-shadow: none;
+}
+
+.check-answer:hover {
+    animation: shake 0.5s ease infinite;
+}
+
+.check-answer:active {
+    animation: none;
 }
