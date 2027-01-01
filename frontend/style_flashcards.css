@@ -112,11 +112,3 @@
     transform: translate(4px, 4px);
     box-shadow: none;
 }
-
-.check-answer:hover {
-    animation: shake 0.5s ease infinite;
-}
-
-.check-answer:active {
-    animation: none;
-}
