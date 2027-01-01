@@ -35,7 +35,6 @@
     text-align: center;
     border: var(--edge);
     border-radius: 22px;
-    box-shadow: 0 7px rgba(0, 0, 0, 0.692);
     -webkit-backface-visibility: hidden;
     backface-visibility: hidden;
 }
@@ -43,8 +42,6 @@
 .flashcard-front::before, .flashcard-back::before {
     position: absolute;
     top: 18px;
-    left: 50%;
-    transform: translateX(-50%);
     padding: 2px 14px;
     font-size: 13px;
     font-weight: bold;
