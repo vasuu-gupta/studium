@@ -53,7 +53,7 @@
 .flashcard-front {
     font-size: 25px;
     font-weight: bold;
-    background-color: white;
+    background-color: var(--box);
 }
 
 .flashcard-front::before {
@@ -68,7 +68,7 @@
 
 .flashcard-back::before {
     content: "ANSWER";
-    background-color: white;
+    background-color: var(--box);
 }
 
 .arrows {
@@ -86,7 +86,7 @@
     height: 54px;
     font-family: 'Baloo 2';
     font-size: 30px;
-    background-color: white;
+    background-color: var(--box);
     border: var(--edge);
     border-radius: 15px;
     box-shadow: var(--shadow);

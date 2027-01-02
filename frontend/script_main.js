@@ -2,6 +2,7 @@ const notes_button = document.querySelector(".notes-button")
 const quiz_button = document.querySelector(".quiz-button")
 const flashcards_button = document.querySelector(".flashcards-button")
 const buttons = [notes_button, flashcards_button, quiz_button]
+const dark_mode = document.querySelector(".dark-mode-toggle")
 
 flashcard_area.classList.add("hidden")
 notes_area.classList.add("hidden")
@@ -35,3 +36,7 @@ buttons.forEach(button => {button.addEventListener("click", function(){
         quiz_area.classList.remove("hidden")
     }
 })})
+
+dark_mode.addEventListener("click", function() {
+    dark_mode.classList.toggle("toggled")
+})

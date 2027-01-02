@@ -8,7 +8,11 @@
     --pale-red: rgb(253, 230, 230);
     --edge: 2px solid rgba(0, 0, 0, 0.777);
     --shadow: 4px 4px rgba(0, 0, 0, 0.692);
-    --width: min(850px, 94vw)
+    --width: min(850px, 94vw);
+    --body: rgb(254, 247, 241);
+    --box: white;
+    --text: black;
+    --line: lightgray;
 }
 
 @font-face {
@@ -24,7 +28,9 @@
 }
 
 body {
-    background-color: rgb(254, 247, 241);
+    background-color: var(--body);
+    color: var(--text);
+    transition: background-color 0.1s ease;
 }
 
 .main {
@@ -68,10 +74,10 @@ body {
     justify-content: center;
     font-weight: bold;
     box-shadow: var(--shadow);
-    border: lightgray 2px solid;
+    border: var(--line) 2px solid;
     border-radius: 10px;
     transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
-    background-color: white;
+    background-color: var(--box);
     -webkit-user-select: none;
     user-select: none;
 }
@@ -111,7 +117,7 @@ body {
 .resources a {
     font-size: 18px;
     font-weight: bold;
-    color: black;
+    color: var(--text);
     text-decoration: underline 3px var(--yellow);
     text-underline-offset: 5px;
 }
@@ -141,6 +147,82 @@ body {
 
 .logo:hover {
     animation: spin 0.1s ease infinite;
+}
+
+.dark-mode-toggle {
+    width: 50px;
+    height: 25px;
+    border: lightgray 2px solid;
+    border-radius: 20px;
+    margin-left: 20px;
+    position: relative;
+    background-color: white;
+    box-shadow: 2px 2px rgba(0, 0, 0, 0.692);
+    transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.1s ease;
+}
+
+.dark-mode-toggle::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: 25px;
+    height: 25px;
+    background: url(./assets/guy_awake.svg) center / 25px no-repeat;
+    transition: transform 0.2s ease;
+}
+
+.toggled {
+    background-color: rgb(54, 54, 54);
+    border: rgb(35, 35, 35) 2px solid;
+    transform: translate(2px, 2px);
+    box-shadow: none;
+}
+
+.toggled::before {
+    background-image: url(./assets/guy_asleep.svg);
+    transform: translate(25px);
+}
+
+body:has(.toggled) {
+    --body: rgb(26, 27, 29);
+    --box: rgb(41, 42, 45);
+    --text: rgb(242, 242, 240);
+    --line: rgb(78, 80, 84);
+    --pale-yellow: rgba(176, 147, 69, 0.782);
+    --brown: rgb(248, 214, 127);
+    --pale-green: rgb(28, 60, 38);
+    --pale-red: rgb(76, 36, 36);
+    --edge: 2px solid rgb(5, 5, 6);
+    --shadow: 4px 4px rgb(5, 5, 6);
+
+    .title {
+        color: var(--yellow);
+    }
+
+    .legal-text {
+        color: rgb(160, 161, 164);
+    }
+
+    .header, .divider-left, .divider-right {
+        border-color: var(--line);
+    }
+
+    .notes {
+        box-shadow: 5px 5px rgb(5, 5, 6);
+    }
+
+    .selected {
+        background-color: var(--yellow);
+    }
+
+    .selected, .check-answer, .flashcard-back, .notes h1, .resources a:hover,
+    .flashcard-front::before, .picked::before {
+        color: black;
+    }
+
+    .flashcard-back::before {
+        color: var(--text);
+    }
 }
 
 @keyframes spin {
@@ -198,7 +280,7 @@ body {
     position: sticky;
     top: 0;
     z-index: 1;
-    background-color: rgb(254, 247, 241);
+    background-color: var(--body);
 }
 
     .logo {
