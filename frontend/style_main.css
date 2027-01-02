@@ -301,6 +301,12 @@ body:has(.toggled) {
     .header > *:not(.resources) {
         justify-content: center;
     }
+
+    .dark-mode-toggle {
+        position: absolute;
+        right: 13px;
+        top: 28px;
+    }
 }
 
 @media (min-width: 2200px) {

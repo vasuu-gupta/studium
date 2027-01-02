@@ -38,5 +38,13 @@ buttons.forEach(button => {button.addEventListener("click", function(){
 })})
 
 dark_mode.addEventListener("click", function() {
-    dark_mode.classList.toggle("toggled")
+    if (dark_mode.classList.contains("toggled")) {
+        dark_mode.classList.remove("toggled")
+        localStorage.setItem("theme", "light")
+    }
+
+    else {
+        dark_mode.classList.add("toggled")
+        localStorage.setItem("theme", "dark")
+    }
 })
