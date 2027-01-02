@@ -10,6 +10,27 @@ quiz_area.classList.add("hidden")
 
 let lastClicked = null
 
+if (localStorage.getItem("last_clicked")) {
+
+    if (localStorage.getItem("last_clicked") == "f") {
+        flashcard_area.classList.remove("hidden")
+        lastClicked = flashcards_button
+        flashcards_button.classList.add("selected")
+    }
+
+    else if (localStorage.getItem("last_clicked") == "n") {
+        notes_area.classList.remove("hidden")
+        lastClicked = notes_button
+        notes_button.classList.add("selected")
+    }
+
+    else if (localStorage.getItem("last_clicked") == "q") {
+        quiz_area.classList.remove("hidden")
+        lastClicked = quiz_button
+        quiz_button.classList.add("selected")
+    }
+}
+
 buttons.forEach(button => {button.addEventListener("click", function(){
 
     window.scrollTo(0, 0)
@@ -26,14 +47,17 @@ buttons.forEach(button => {button.addEventListener("click", function(){
 
     if ((lastClicked) == flashcards_button) {
         flashcard_area.classList.remove("hidden")
+        localStorage.setItem("last_clicked", "f")
     }
 
     else if (lastClicked == notes_button) {
         notes_area.classList.remove("hidden")
+        localStorage.setItem("last_clicked", "n")
     }
 
     else {
         quiz_area.classList.remove("hidden")
+        localStorage.setItem("last_clicked", "q")
     }
 })})
 

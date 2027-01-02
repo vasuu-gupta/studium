@@ -11,6 +11,7 @@ let questions = null
 let answer_bank = null
 let selected_answer = null
 let checked = null
+let score = null
 
 async function load_quiz() {
     const file_name = await fetch("../output/bridge.json")
