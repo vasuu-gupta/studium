@@ -5,6 +5,7 @@
     width: var(--width);
     gap: 14px;
     counter-reset: option;
+    min-height: 590px;
 }
 
 .quiz-area * {
@@ -111,6 +112,7 @@
     padding-top: 10px;
     border-top: 2px dashed rgba(76, 175, 100, 0.45);
     font-size: 15px;
+    overflow: hidden;
     animation: appear 0.4s ease;
 }
 
@@ -118,7 +120,15 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin: 10px 0 30px;
+    margin-top: auto;
+    padding: 10px 0 20px;
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    background-color: var(--body);
+    box-shadow: 4px 0 var(--body);
+    user-select: none;
+    -webkit-user-select: none;
 }
 
 .quiz-back, .quiz-forward, .check-answer {
@@ -165,7 +175,15 @@
 }
 
 @keyframes appear {
-    from { opacity: 0; transform: translateY(-6px); }
+    from {
+        opacity: 0;
+        max-height: 0;
+        margin-top: 0;
+        padding-top: 0;
+    }
+    to {
+        max-height: 200px;
+    }
 }
 
 .quiz-back:hover {

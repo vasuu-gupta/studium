@@ -23,12 +23,14 @@ async function load_quiz() {
 }
 
 function load_question() {
+
+    selected_answer = null
+    checked = null
+
     answers.forEach(answer => {
         answer.classList.remove("wrong", "correct", "picked")
     })
 
-    selected_answer = null
-    checked = null
     question.textContent = (`${quiz_pos + 1}. ${questions[quiz_pos]["question"]}`)
 
     answer_bank = (questions[quiz_pos]["options"])
@@ -40,7 +42,19 @@ function load_question() {
     answers[(questions[quiz_pos]["answer"])].after(explanation)
     explanation.classList.add("hidden")
     answers[(questions[quiz_pos]["answer"])].append(explanation)
-    
+
+    if (localStorage.getItem(`checked_${quiz_pos}`)) {
+        answers[localStorage.getItem(`picked_${quiz_pos}`)].classList.add("picked")
+        selected_answer = localStorage.getItem(`picked_${quiz_pos}`)
+        checked = true
+        reveal()
+    }
+
+    if (localStorage.getItem(`picked_${quiz_pos}`) != null) {
+        answers[localStorage.getItem(`picked_${quiz_pos}`)].classList.add("picked")
+        selected_answer = localStorage.getItem(`picked_${quiz_pos}`)
+
+    }
 
 }
 
@@ -71,6 +85,7 @@ answers.forEach((answer, index) => {
             })
             selected_answer = index
             answer.classList.add("picked")
+            localStorage.setItem(`picked_${quiz_pos}`, selected_answer)
         }
     })
 })
@@ -92,6 +107,7 @@ check_answer.addEventListener("click", function() {
 
         else {
             reveal()
+            localStorage.setItem(`checked_${quiz_pos}`, true)
             checked = true
         }
     }
