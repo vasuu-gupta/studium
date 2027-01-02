@@ -203,3 +203,124 @@
     transform: translate(4px, 4px);
     box-shadow: none;
 }
+
+/* ---- result page ---- */
+
+.result-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    gap: 18px;
+    text-align: center;
+}
+
+/* the yellow guy, he says the verdict */
+.result-page::before {
+    content: "";
+    width: 130px;
+    height: 130px;
+    background: url(./assets/studium-mascot.png) center / contain no-repeat;
+    animation: arrive 0.4s ease;
+}
+
+.verdict {
+    position: relative;
+    max-width: 100%;
+    padding: 14px 26px;
+    font-size: 22px;
+    font-weight: bold;
+    line-height: 1.4;
+    background-color: var(--box);
+    border: 2px var(--line) solid;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    animation: arrive 0.4s ease 0.2s backwards;
+}
+
+/* the speech bubble's little point */
+.verdict::before {
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: calc(50% - 8px);
+    width: 16px;
+    height: 16px;
+    background-color: var(--box);
+    border-top: 2px var(--line) solid;
+    border-left: 2px var(--line) solid;
+    transform: rotate(45deg);
+}
+
+.score {
+    font-family: 'Baloo 2';
+    font-size: 110px;
+    font-weight: bold;
+    line-height: 1;
+    margin-top: 14px;
+    animation: arrive 0.4s ease 0.5s backwards;
+}
+
+.score-array {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.score-array:empty {
+    display: none;
+}
+
+.score-array > * {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    font-weight: bold;
+    border: 2px var(--line) solid;
+    border-radius: 50%;
+    background-color: var(--box);
+}
+
+.score-array .hit {
+    background-color: var(--pale-green);
+    border-color: var(--green);
+}
+
+.score-array .miss {
+    background-color: var(--pale-red);
+    border-color: var(--red);
+}
+
+.reset-button {
+    font-family: 'Baloo 2';
+    font-size: 26px;
+    font-weight: bold;
+    color: black;
+    margin-top: 10px;
+    padding: 4px 40px;
+    background-color: var(--yellow);
+    border: var(--edge);
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.reset-button:hover {
+    transform: rotate(-2deg);
+}
+
+.reset-button:active {
+    transform: translate(4px, 4px);
+    box-shadow: none;
+}
+
+@keyframes arrive {
+    from { opacity: 0; transform: scale(0.7); }
+}
