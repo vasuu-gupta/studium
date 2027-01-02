@@ -204,8 +204,6 @@
     box-shadow: none;
 }
 
-/* ---- result page ---- */
-
 .result-page {
     display: flex;
     flex-direction: column;
@@ -216,7 +214,6 @@
     text-align: center;
 }
 
-/* the yellow guy, he says the verdict */
 .result-page::before {
     content: "";
     width: 130px;
@@ -239,7 +236,6 @@
     animation: arrive 0.4s ease 0.2s backwards;
 }
 
-/* the speech bubble's little point */
 .verdict::before {
     content: "";
     position: absolute;

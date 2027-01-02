@@ -10,6 +10,7 @@ const verdict = document.querySelector(".verdict")
 const quiz_score = document.querySelector(".score")
 const reset_button = document.querySelector(".reset-button")
 const result_page = document.querySelector(".result-page")
+const quiz_array = document.querySelector(".score-array")
 
 let quiz_pos = 0
 let questions = null
@@ -17,9 +18,13 @@ let answer_bank = null
 let selected_answer = null
 let checked = null
 let score = null
+let score_array = []
 
 if (!localStorage.getItem("quiz_score")) {
     localStorage.setItem("quiz_score", "0")
+}
+if (!localStorage.getItem("score_array")) {
+    localStorage.setItem("score_array", "[]")
 }
 result_page.classList.add("hidden")
 
@@ -98,6 +103,10 @@ check_answer.addEventListener("click", function() {
                 score = Number(localStorage.getItem("quiz_score"))
                 ++score
                 localStorage.setItem("quiz_score", score)
+
+                score_array = JSON.parse(localStorage.getItem("score_array") || "[]")
+                score_array.push(quiz_pos)
+                localStorage.setItem("score_array", JSON.stringify(score_array))
             }
         }
     }
@@ -196,6 +205,20 @@ function make_report() {
     }
 
     quiz_score.textContent = (`${localStorage.getItem("quiz_score")}/${questions.length}`)
+
+    score_array = JSON.parse(localStorage.getItem("score_array") || "[]")
+    quiz_array.textContent = ""
+    for (let i = 0; i < questions.length; i++) {
+        score_ball = document.createElement("div")
+        score_ball.textContent = i + 1
+        if (score_array.includes(i)) {
+            score_ball.classList.add("hit")
+        }
+        else {
+            score_ball.classList.add("miss")
+        }
+        quiz_array.append(score_ball)
+    }
 }
 
 function reset_quiz() {
@@ -205,6 +228,7 @@ function reset_quiz() {
         localStorage.removeItem(`checked_${i}`)
     }
     localStorage.setItem("quiz_score", "0")
+    localStorage.setItem("score_array", "")
 
     quiz_area.querySelectorAll(":scope > *:not(.result-page)").forEach(child => {
         child.classList.remove("hidden")
@@ -218,6 +242,7 @@ reset_button.addEventListener("click", function() {
 })
 
 function skip_quiz(right) {
+    score_array = []
     for (let i = 0; i < questions.length; i++) {
         const answer = questions[i]["answer"]
         localStorage.setItem(`picked_${i}`, i < right ? answer : (answer + 1) % 4)
@@ -225,6 +250,11 @@ function skip_quiz(right) {
     }
     localStorage.setItem("quiz_score", right)
     quiz_pos = questions.length - 1
+    for (let i = 0; i < right; i++) {
+        score_array.push(i)
+    }
+    console.log(score_array)
+    localStorage.setItem("score_array", JSON.stringify(score_array))
     quiz_forward.click()
 }
 
