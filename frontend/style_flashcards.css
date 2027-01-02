@@ -5,11 +5,12 @@
     gap: 30px;
     padding-top: 10px;
     perspective: 1200px;
+    width: var(--width);
 }
 
 .flashcard {
     position: relative;
-    width: 620px;
+    width: min(620px, 94vw);
     height: 340px;
     cursor: pointer;
     transform-style: preserve-3d;
@@ -73,7 +74,7 @@
 .arrows {
     display: flex;
     justify-content: space-between;
-    width: 620px;
+    width: min(620px, 94vw);
 }
 
 .back, .forward {

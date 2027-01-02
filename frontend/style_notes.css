@@ -1,6 +1,6 @@
 .notes {
     box-sizing: border-box;
-    width: 850px;
+    width: var(--width);
     height: calc(100vh - 245px);
     min-height: 400px;
     overflow: auto;

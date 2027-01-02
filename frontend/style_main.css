@@ -8,6 +8,7 @@
     --pale-red: rgb(253, 230, 230);
     --edge: 2px solid rgba(0, 0, 0, 0.777);
     --shadow: 4px 4px rgba(0, 0, 0, 0.692);
+    --width: min(850px, 94vw)
 }
 
 @font-face {
@@ -54,6 +55,7 @@ body {
     display: flex;
     gap: 20px;
     padding: 10px;
+    width: min(698px, 94vw);
 }
 
 .notes-button, .quiz-button, .flashcards-button {
@@ -160,5 +162,71 @@ body {
 
     100% {
         transform: scale(1);
+    }
+}
+
+@media (max-width: 500px) {
+    .notes-button, .quiz-button, .flashcards-button {
+        font-size: 16px;
+    }
+
+    .header {
+        flex-wrap: wrap;
+        justify-content: center;
+        position: relative;
+    }
+
+    .resources {
+        justify-content: center;
+        flex: 100%;
+    }
+
+    .legal-text {
+        text-align: center;
+    }
+
+    .notes {
+        padding: 15px;
+        height: auto;
+    }
+
+    .main {
+        scrollbar-color: var(--yellow);
+    }
+
+    .content {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background-color: rgb(254, 247, 241);
+}
+
+    .logo {
+        position: absolute;
+        left: 0;
+        top: 0;
+    }
+
+    .title {
+        padding-top: 3px;
+    }
+
+    .logo img {
+    width: 80px;
+    height: 80px;
+    }
+
+    .header > *:not(.resources) {
+        justify-content: center;
+    }
+}
+
+@media (min-width: 2200px) {
+    .main {
+        zoom: 1.4;
+    }
+
+    .notes {
+        height: calc(100vh / 1.4 - 245px);
     }
 }

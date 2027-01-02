@@ -11,6 +11,7 @@ let lastClicked = null
 
 buttons.forEach(button => {button.addEventListener("click", function(){
 
+    window.scrollTo(0, 0)
     flashcard_area.classList.add("hidden")
     notes_area.classList.add("hidden")
     quiz_area.classList.add("hidden")

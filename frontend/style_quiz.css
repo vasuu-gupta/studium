@@ -2,7 +2,7 @@
     font-family: 'DM Sans';
     display: flex;
     flex-direction: column;
-    width: 850px;
+    width: var(--width);
     gap: 14px;
     counter-reset: option;
 }
@@ -181,10 +181,7 @@
     box-shadow: none;
 }
 
-.check-answer:hover {
-    animation: shake 0.5s ease infinite;
-}
-
-.check-answer:active {
-    animation: none;
+[class*='answer-']:active {
+    transform: translate(4px, 4px);
+    box-shadow: none;
 }
